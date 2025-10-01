@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGPU Image Analyzer - 3D RGB Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>WebGPU Image Analyzer</h1>
+            <p>Upload an image to visualize its pixels in 3D RGB space</p>
+        </header>
+        
+        <div id="controls">
+            <div class="control-group">
+                <label for="imageInput">Upload Image:</label>
+                <input type="file" id="imageInput" accept="image/*">
+            </div>
+            
+            <div class="control-group">
+                <label for="fillMode">Fill Mode:</label>
+                <select id="fillMode">
+                    <option value="normalized">Normalized (to cell max)</option>
+                    <option value="gaussian">Gaussian-like</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="gridSize">Grid Size:</label>
+                <input type="range" id="gridSize" min="16" max="64" value="32">
+                <span id="gridSizeValue">32</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="pixelSize">Pixel Size:</label>
+                <input type="range" id="pixelSize" min="0.1" max="2.0" step="0.1" value="1.0">
+                <span id="pixelSizeValue">1.0</span>
+            </div>
+            
+            <div class="control-group">
+                <button id="resetCamera">Reset Camera</button>
+                <button id="toggleWireframe">Hide Wireframe</button>
+            </div>
+        </div>
+        
+        <div id="canvasContainer">
+            <canvas id="webgpuCanvas" width="1200" height="600"></canvas>
+            <div id="loading" class="hidden">Processing image...</div>
+            <div id="error" class="hidden"></div>
+        </div>
+        
+        <div id="info">
+            <div class="info-section">
+                <h3>Instructions:</h3>
+                <ul>
+                    <li>Upload an image to see its pixels in 3D RGB space</li>
+                    <li>Red = X axis, Green = Y axis, Blue = Z axis</li>
+                    <li>Mouse: Rotate camera</li>
+                    <li>Scroll: Zoom in/out</li>
+                    <li>Arrow keys: Pan camera</li>
+                </ul>
+            </div>
+            <div class="info-section" id="imageInfo">
+                <h3>Image Info:</h3>
+                <p id="imageDetails">No image loaded</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/webgpu-utils.js"></script>
+    <script src="js/math-utils.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/image-processor.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
